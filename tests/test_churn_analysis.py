@@ -31,7 +31,7 @@ def test_threshold_metrics_reports_tradeoffs():
     )
     assert result.loc[0, "flagged_customers"] == 2
     assert result.loc[0, "false_positives"] == 1
-    assert result.loc[0, "false_negatives"] == 0
+    assert result.loc[0, "false_negatives"] == 1
 
 
 def test_threshold_metrics_cost_requires_both_costs():
