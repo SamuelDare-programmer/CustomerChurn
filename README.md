@@ -55,9 +55,22 @@ The main notebook expects the source CSV in the repository root. Run it from top
 
 The notebook's feature-ablation experiment compares original predictors with engineered predictors using **Logistic Regression only**. This isolates feature-set differences within that model family; it does not establish the best feature set for Random Forest or XGBoost.
 
+### Executed model comparison
+
+The saved, executed notebook reports the following held-out test metrics and training cross-validation results:
+
+| Candidate | Test ROC-AUC | Test Average Precision | CV ROC-AUC (mean ± SD) | CV Average Precision (mean ± SD) |
+|---|---:|---:|---:|---:|
+| Dummy Baseline | 0.5000 | 0.2654 | 0.5000 ± 0.0000 | 0.2654 ± 0.0001 |
+| Logistic Regression | 0.8387 | 0.6288 | 0.8443 ± 0.0118 | 0.6565 ± 0.0166 |
+| Random Forest | 0.8311 | 0.6264 | 0.8337 ± 0.0078 | 0.6247 ± 0.0226 |
+| XGBoost | 0.8429 | 0.6560 | 0.8421 ± 0.0093 | 0.6586 ± 0.0164 |
+
+XGBoost was selected because it had the highest mean training-CV average precision. Its lead over Logistic Regression was approximately **0.0021**, which is small relative to the fold-to-fold standard deviation; treat the CV ranking as close rather than conclusive. On this held-out split, XGBoost also had the highest test average precision (**0.6560**). These are results from the saved run, not guarantees of future performance.
+
 ### Feature-ablation interpretation
 
-In the previously saved notebook run, original features achieved mean five-fold CV average precision of **0.658290**, while original plus all seven engineered features achieved **0.656462**. The engineered set was therefore about **0.00183 lower** in that run, not an improvement. The fold-to-fold standard deviations were approximately **0.017–0.019**, much larger than that mean difference. Treat the result as no demonstrated incremental benefit—not proof that feature engineering is harmful. The newly added Random Forest comparison changes the candidate set; rerun the notebook from top to bottom before quoting refreshed model results.
+In the current executed notebook run, original features achieved mean five-fold CV average precision of **0.658290**, while original plus all seven engineered features achieved **0.656462**. The difference is approximately **0.00183**, small relative to fold-to-fold standard deviations of about **0.017–0.019**. The engineered set did not demonstrate an incremental gain in this experiment; this is not proof that feature engineering is harmful. The ablation uses Logistic Regression for every feature set and should not be generalized to Random Forest or XGBoost.
 
 ## Thresholds and retention economics
 
@@ -95,4 +108,4 @@ The automated test suite covers the reusable analysis helpers. It does not execu
 
 ## Next steps
 
-Run the updated notebook from a clean runtime, review the refreshed four-candidate comparison, and then decide whether to extend ablation across model families. Validate calibration and threshold economics with real campaign outcomes, add temporal validation when historical snapshots are available, evaluate intervention uplift and expected net value, then package a monitored scoring API.
+The main `eda.ipynb` notebook has a saved end-to-end execution for the four-candidate comparison above. The secondary exploratory notebook `my_eda.ipynb` is separate and should be executed independently if it is to be presented as validated. Next, extend ablation across model families. Validate calibration and threshold economics with real campaign outcomes, add temporal validation when historical snapshots are available, evaluate intervention uplift and expected net value, then package a monitored scoring API.
